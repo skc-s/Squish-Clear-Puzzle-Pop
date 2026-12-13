@@ -1,0 +1,29 @@
+{
+  "name": "ぷにっと全消し！パズるんだ",
+  "short_name": "パズるんだ",
+  "description": "ぷにっとした玉を一手で全消し！かわいいモンスターを集める、だれでも遊べるパズルゲーム。 / Squish the jellies and clear them all in one move! A cute, easy puzzle game for everyone.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e0f2fe",
+  "theme_color": "#7dd3fc",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
