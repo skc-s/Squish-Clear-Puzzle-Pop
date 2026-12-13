@@ -335,39 +335,56 @@
     $all(".pz-lang-btn", card).forEach(function (b) {
       b.addEventListener("click", function () {
         var pick = b.getAttribute("data-lang");
-        try {
-          localStorage.setItem("puzzle-language-v2", pick);
-          sessionStorage.setItem("pz-onboarding", "step2");
-        } catch (e) {}
+        try { localStorage.setItem("puzzle-language-v2", pick); } catch (e) {}
+        // The reload applies the language game-wide. The next load shows
+        // the how-to because the language key now exists (see
+        // maybeOnboarding) — no sessionStorage handoff: on the user's
+        // foldable home-screen PWA the sessionStorage step-2 marker did
+        // not survive the reload, so the how-to never showed after
+        // picking a language.
         location.reload();
       });
+    });
+  }
+  // True when the player has explicitly chosen a language (the
+  // "puzzle-language-v2" key is only ever written by a language pick, in
+  // the onboarding step above or in Settings). Used as the durable
+  // onboarding step-2 signal instead of sessionStorage.
+  function languageChosen() {
+    try {
+      return LANGS.indexOf(localStorage.getItem("puzzle-language-v2")) >= 0;
+    } catch (e) { return false; }
+  }
+  function showOnboardingHowTo() {
+    var rows = [
+      ["🏝️", t("how1")],
+      ["🔄", t("how2")],
+      ["📖", t("how3")],
+      ["🏠", t("how4")]
+    ];
+    var h = "<h2>🎮 " + t("howTitle") + "</h2>" +
+      rows.map(function (r) {
+        return '<div class="pz-how-row"><div class="pz-how-icon">' + r[0] + '</div><p>' + r[1] + "</p></div>";
+      }).join("") +
+      bigBtn("pz-start", t("startBtn"));
+    var card = showModal(h, { sticky: true });
+    card.querySelector("#pz-start").addEventListener("click", function () {
+      markOnboardingSeen();
+      closeModal();
+      startStage1Pulse();
     });
   }
   function maybeOnboarding() {
     if (onboardingSeen()) return;
     var sv = readSave();
     if (hasProgress(sv)) { markOnboardingSeen(); return; }
-    if (sessionStorage.getItem("pz-onboarding") === "step2") {
-      sessionStorage.removeItem("pz-onboarding");
-      var rows = [
-        ["🏝️", t("how1")],
-        ["🔄", t("how2")],
-        ["📖", t("how3")],
-        ["🏠", t("how4")]
-      ];
-      var h = "<h2>🎮 " + t("howTitle") + "</h2>" +
-        rows.map(function (r) {
-          return '<div class="pz-how-row"><div class="pz-how-icon">' + r[0] + '</div><p>' + r[1] + "</p></div>";
-        }).join("") +
-        bigBtn("pz-start", t("startBtn"));
-      var card = showModal(h, { sticky: true });
-      card.querySelector("#pz-start").addEventListener("click", function () {
-        markOnboardingSeen();
-        closeModal();
-        startStage1Pulse();
-      });
-      return;
-    }
+    // Fresh player with a language already chosen (e.g. right after the
+    // language step's reload, or the user's current stuck state: wiped,
+    // language set, no flag, no progress) goes straight to the how-to.
+    // No sessionStorage marker is involved, so the step can't be lost
+    // across a reload; a stale "pz-onboarding" marker, if one exists,
+    // is simply ignored.
+    if (languageChosen()) { showOnboardingHowTo(); return; }
     showLanguageStep();
   }
   /* ============ stage-1 pulse + help button ============ */
