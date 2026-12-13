@@ -208,6 +208,28 @@
       ".pz-rec-hint-short{font-size:10px!important;padding:2px 7px!important}",
       "[data-dress-up] svg,[data-built-in] svg,[data-boss-crown] svg{width:auto!important;height:auto!important}",
       ".island-name,.island-number,.island-check,.island-stars{transition:opacity .25s ease}",
+      /* EXTRA label: the game's narrow container query forces .island-number
+         to width:22px, but "EXTRA" (5 chars) needs ~36px, so the text spilled
+         out of its pill onto the boss art. Let the pill size to its content
+         (short labels like "4-3" stay ~25px) and keep it above the boss art. */
+      ".island-number{width:max-content!important;min-width:22px!important;z-index:5!important}",
+      /* Battle timer: on narrow screens the status row is over-constrained
+         (streak + timer + hint + speed + mute > content width) and the timer
+         — the only min-width:0 item — gets squeezed to ~nothing, its text
+         hiding under the hint button. Below 480px container width the timer
+         gets its own full-width row (order:5 puts it after the buttons).
+         480 covers the duo/phone widths and the 480-wide case, where the
+         one-row layout still squeezes the timer in long languages (content
+         is capped at 456px by the 480px main). Above 480px the main widens
+         (640px at >=600px) and the one-row layout fits, so it is unchanged.
+         The gaps/paddings are tightened by 2px so line 1 (streak + hint +
+         speed + mute) still fits at 368px in every language — Indonesian
+         ("3 kali beruntun! ×1.6" + "Petunjuk ×3") is the widest and would
+         otherwise overflow by ~7px and push the mute button onto a third
+         line. The extra row's height is absorbed by the board-wrap, which
+         is flex:1 with min-height:0 in narrow layouts (and by the flex-1
+         field on tall screens), so the board does not move. */
+      "@container game (width<=480px){.battle-status{flex-wrap:wrap!important;gap:4px!important}.battle-timer{flex:1 1 100%!important;order:5!important}.battle-streak,.battle-hint,.battle-speed,.battle-mute{padding-left:6px!important;padding-right:6px!important}}",
       ".pz-edge-hide{opacity:0!important}",
       ".pz-rec-btn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;padding:9px 10px 8px;border-radius:18px;border:2px solid #fff;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(180,83,9,.45);font-weight:900;animation:pzRecWobble 2.4s ease-in-out infinite;transform-origin:50% 80%}",
       "@media (prefers-reduced-motion:reduce){.pz-rec-btn{animation:none}}",
