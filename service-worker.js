@@ -1,4 +1,4 @@
-const CACHE = 'pazurunda-shell-v3';
+const CACHE = 'pazurunda-shell-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 self.addEventListener('install', (e) => {

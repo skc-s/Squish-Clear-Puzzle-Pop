@@ -38,10 +38,34 @@
       @media (min-width: 900px) and (max-width: 1000px) {
         .stage-detail, .shop-tabs { margin-right: 84px; }
       }
+      /* pz v4: remaining overlaps from full recheck + landscape home
+         blank centre. Enemy plate hearts under pill, dex progress %
+         clipped, monster expand button and settings panel edge under
+         pill (closed). Landscape: widen right column (stage name was
+         truncating) and stack cards at top instead of blank middle. */
+      @media (min-width: 440px) and (max-width: 520px),
+             (min-width: 900px) and (max-width: 1000px) {
+        .battle-plate-enemy { right: 94px !important; }
+        .dex-screen > div:nth-of-type(2) { padding-right: 84px; }
+      }
+      @media (min-width: 440px) and (max-width: 520px) {
+        .monster-hero > button { margin-right: 84px; }
+        .settings-panel { transform: translateX(-42px); }
+      }
+      @media (min-width: 900px) and (max-width: 1000px) {
+        .home-screen {
+          grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr) !important;
+          grid-template-rows: 54px auto auto 1fr !important;
+        }
+        .map-frame { grid-row: 2 / 5 !important; }
+        .stage-detail { grid-row: 2 !important; }
+        .home-guide { grid-row: 3 !important; }
+        .challenge-row { grid-row: 4 !important; align-self: start; }
+      }
     </style>
     <script>
-      // Duo diag pz v3 (temporary)
-      window.addEventListener("load",function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.78);color:#fff;font:12px/1.6 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(d);function u(){d.textContent="pz v3 inner "+window.innerWidth+"x"+window.innerHeight+" doc "+document.documentElement.clientWidth+"x"+document.documentElement.clientHeight;}u();setInterval(u,1000);window.addEventListener("resize",u);});
+      // Duo diag pz v4 (temporary)
+      window.addEventListener("load",function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.78);color:#fff;font:12px/1.6 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(d);function u(){d.textContent="pz v4 inner "+window.innerWidth+"x"+window.innerHeight+" doc "+document.documentElement.clientWidth+"x"+document.documentElement.clientHeight;}u();setInterval(u,1000);window.addEventListener("resize",u);});
     </script>
   </head>
   <body>
