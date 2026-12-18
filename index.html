@@ -190,6 +190,7 @@
     recHint: ["迷ったらここがオススメ↓", "Not sure? Try here ↓", "不知道选哪个？点这里↓", "不知道選哪個？點這裡↓", "고민되면 여기를 눌러요↓", "¿No sabes? Toca aquí ↓", "Não sabe? Toque aqui ↓", "Indécis ? Touche ici ↓", "Unschlüssig? Hier tippen ↓", "Bingung? Ketuk di sini ↓"],
     recHintShort: ["迷ったらここ↓", "Not sure? ↓", "不知道↓", "不知道↓", "고민될 때↓", "¿No sabes? ↓", "Não sabe? ↓", "Indécis ? ↓", "Unschlüssig ↓", "Bingung? ↓"],
     stageGo: ["ステージへ", "To the stage", "去关卡", "去關卡", "스테이지로", "Al nivel", "Para o estágio", "Vers le niveau", "Zum Level", "Ke stage"],
+    storeLink: ["🏠 他のゲーム・便利アプリ", "🏠 More games & apps", "🏠 更多游戏和应用", "🏠 更多遊戲和應用", "🏠 다른 게임·앱", "🏠 Más juegos y apps", "🏠 Mais jogos e apps", "🏠 Plus de jeux et applis", "🏠 Mehr Spiele & Apps", "🏠 Game & aplikasi lain"],
     wipeBtn: ["セーブデータを消去", "Delete save data", "删除存档", "刪除存檔", "저장 데이터 삭제", "Borrar datos guardados", "Apagar dados salvos", "Effacer la sauvegarde", "Speicherdaten löschen", "Hapus data simpanan"],
     wipeNote: ["進み具合・モンスター・ポイントがすべて消えます。消す前に「ファイルに保存」でバックアップできます。", "All progress, monsters and points will be deleted. Back up first with “Save to file” above.", "进度、怪物和点数将全部删除。请先用上面的“保存到文件”进行备份。", "進度、怪物和點數將全部刪除。請先用上面的「儲存到檔案」進行備份。", "진행 상황, 몬스터, 포인트가 모두 삭제됩니다. 삭제 전에 위의 “파일로 저장”으로 백업하세요.", "Se borrarán el progreso, los monstruos y los puntos. Haz una copia primero con “Guardar en archivo”.", "Progresso, monstros e pontos serão apagados. Faça backup primeiro com “Salvar em arquivo”.", "La progression, les monstres et les points seront effacés. Fais une sauvegarde d'abord avec « Enregistrer dans un fichier ».", "Fortschritt, Monster und Punkte werden gelöscht. Sichere sie vorher mit „Als Datei speichern“.", "Progres, monster, dan poin akan dihapus. Cadangkan dulu dengan “Simpan ke file”."],
     wipeTitle1: ["セーブデータを消去しますか？", "Delete your save data?", "要删除存档吗？", "要刪除存檔嗎？", "저장 데이터를 삭제할까요?", "¿Borrar los datos guardados?", "Apagar os dados salvos?", "Effacer la sauvegarde ?", "Speicherdaten löschen?", "Hapus data simpanan?"],
@@ -848,6 +849,26 @@
     wrap.appendChild(note);
     grid.parentNode.insertBefore(wrap, grid.nextSibling);
   }
+  function ensureStoreLink() {
+    var exp = $("[data-save-export-file]");
+    if (!exp) return;
+    if (document.getElementById("pz-store-link")) return;
+    var grid = exp.closest ? exp.closest("div.grid") : null;
+    if (!grid || !grid.parentNode) return;
+    var wrap = document.createElement("div");
+    wrap.id = "pz-store-link";
+    wrap.style.cssText = "text-align:center;margin:14px 0 4px";
+    var a = document.createElement("a");
+    a.href = "https://skc-s.github.io/Free-App-Store/";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = t("storeLink");
+    a.style.cssText = "font-size:13px;color:#33505f;text-decoration:underline";
+    wrap.appendChild(a);
+    var wipe = document.getElementById("pz-wipe-wrap");
+    var after = wipe || grid;
+    after.parentNode.insertBefore(wrap, after.nextSibling);
+  }
   function askWipeStep1() {
     var h = "<h2>⚠ " + t("wipeTitle1") + "</h2><p>" + t("wipeText1") + "</p>" +
       bigBtn("pz-wipe-cancel1", t("cancelBtn"), "pz-ghost-btn") +
@@ -974,6 +995,7 @@
     ensureRecBadge();
     disableDailyButton();
     ensureWipeButton();
+    ensureStoreLink();
     addDexChips();
     trackEndless();
     clearRecBonusIfDone();
